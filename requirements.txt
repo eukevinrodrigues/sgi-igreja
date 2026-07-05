@@ -1,0 +1,6 @@
+customtkinter
+Pillow
+reportlab
+PyPDF2
+qrcode
+sqlite3
