@@ -1,4 +1,10 @@
 __pycache__/
 *.pyc
-igreja.db
-.env
+.venv/
+db.sqlite3
+media/fotos/*
+media/logos/*
+media/assinaturas/*
+!media/fotos/.gitkeep
+!media/logos/.gitkeep
+!media/assinaturas/.gitkeep

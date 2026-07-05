@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="page-title">Confirmar exclusão</h1>
+<div class="card"><div class="card-body"><p>Deseja realmente excluir <strong>{{ objeto }}</strong>?</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Excluir</button><a href="{% url 'membro_lista' %}" class="btn btn-secondary">Cancelar</a></form>
+</div></div>
+{% endblock %}

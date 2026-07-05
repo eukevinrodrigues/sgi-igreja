@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="page-title">Configurações da Igreja</h1>
+<div class="card"><div class="card-body">
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="row">{% for field in form %}<div class="col-md-6 mb-3">
+<label class="form-label">{{ field.label }}</label>{{ field }}
+<div class="text-danger small">{{ field.errors }}</div>
+</div>{% endfor %}</div>
+<button class="btn btn-primary">Salvar Configurações</button>
+</form></div></div>
+{% endblock %}

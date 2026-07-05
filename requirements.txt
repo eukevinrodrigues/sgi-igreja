@@ -1,6 +1,4 @@
-customtkinter
-Pillow
-reportlab
-PyPDF2
-qrcode
-sqlite3
+Django>=5.1
+Pillow>=10.0
+reportlab>=4.0
+qrcode>=7.4

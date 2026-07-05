@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+<h1 class="page-title mb-0">Membros</h1><a href="{% url 'membro_criar' %}" class="btn btn-primary">Novo Membro</a></div>
+<form method="get" class="card card-body mb-3"><div class="input-group">
+<input type="text" name="q" value="{{ busca }}" class="form-control" placeholder="Pesquisar">
+<button class="btn btn-outline-primary">Pesquisar</button></div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+<thead><tr><th>Registro</th><th>Nome</th><th>CPF</th><th>Cargo</th><th>Congregação</th><th>Situação</th><th></th></tr></thead>
+<tbody>{% for membro in membros %}<tr><td>{{ membro.numero_registro }}</td><td>{{ membro.nome }}</td><td>{{ membro.cpf }}</td><td>{{ membro.cargo }}</td><td>{{ membro.sede }}</td><td>{{ membro.situacao }}</td><td><a href="{% url 'membro_detalhe' membro.pk %}" class="btn btn-sm btn-outline-primary">Abrir</a></td></tr>
+{% empty %}<tr><td colspan="7" class="text-center text-muted">Nenhum membro encontrado.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="page-title">Dashboard</h1>
+<div class="row g-3">
+  <div class="col-md-4"><div class="card-stat"><span>Membros</span><strong>{{ total_membros }}</strong></div></div>
+  <div class="col-md-4"><div class="card-stat"><span>Ativos</span><strong>{{ membros_ativos }}</strong></div></div>
+  <div class="col-md-4"><div class="card-stat"><span>Eventos</span><strong>{{ total_eventos }}</strong></div></div>
+</div>
+<div class="card mt-4"><div class="card-header">Últimos membros</div><div class="card-body">
+<ul class="list-group">{% for membro in ultimos_membros %}
+<li class="list-group-item d-flex justify-content-between"><span>{{ membro.nome }}</span><a href="{% url 'membro_detalhe' membro.pk %}">Ver</a></li>
+{% empty %}<li class="list-group-item">Nenhum membro cadastrado.</li>{% endfor %}</ul>
+</div></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="page-title mb-0">{{ membro.nome }}</h1><div>
+<a href="{% url 'membro_editar' membro.pk %}" class="btn btn-warning">Editar</a>
+<a href="{% url 'membro_excluir' membro.pk %}" class="btn btn-danger">Excluir</a></div></div>
+<div class="card"><div class="card-body"><div class="row"><div class="col-md-3">
+{% if membro.foto %}<img src="{{ membro.foto.url }}" class="img-fluid rounded border">{% else %}<div class="foto-placeholder">Sem foto</div>{% endif %}
+</div><div class="col-md-9">
+<p><strong>Registro:</strong> {{ membro.numero_registro }}</p><p><strong>CPF:</strong> {{ membro.cpf }}</p>
+<p><strong>Telefone:</strong> {{ membro.telefone }}</p><p><strong>Cargo:</strong> {{ membro.cargo }}</p>
+<p><strong>Congregação:</strong> {{ membro.sede }}</p><p><strong>Situação:</strong> {{ membro.situacao }}</p>
+<p><strong>Data de recebimento:</strong> {{ membro.data_recebimento }}</p>
+</div></div></div></div>
+{% endblock %}
